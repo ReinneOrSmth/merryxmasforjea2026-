@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas, for my Jea 🐱💗</title>
+<meta name="idk what to put here" content="An interactive Christmas greeting card for a sweetheart. Tap to hang lights on a tree while snow falls, and love notes appear until the star lights up.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#14284b;--snow:#f4f7ff;--pine:#1f6b52;--gold:#ffd166;--berry:#ff6b7d;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--sky)}
+body{margin:0;min-height:100%;background:var(--sky);color:var(--snow);font-family:Fraunces,Georgia,serif;text-align:center}
+canvas#s{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{max-width:26rem;margin:auto;padding:1.5rem 1rem}
+h1{font-weight:600;font-size:2rem;margin:0 0 .5rem}
+p{min-height:3.2em;font-size:1.15rem;line-height:1.4}
+button{font:inherit;border:0;border-radius:2rem;padding:.8rem 1.6rem;background:var(--berry);color:var(--sky);cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold)}
+svg{width:100%;max-height:52vh;cursor:pointer;touch-action:manipulation}
+circle{animation:tw 1.6s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.55}}
+#l{background:#fff8ec;color:#2b1d2e;border-radius:.5rem;padding:1.25rem;margin-top:1rem;line-height:1.6}
+@media (prefers-reduced-motion:reduce){circle{animation:none}}
+#g{position:fixed;inset:0;z-index:2;border-radius:0;background:var(--sky);color:var(--snow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem}
+#g svg{width:11rem;cursor:pointer}
+#g.open{opacity:0;transform:scale(1.4);transition:.7s;pointer-events:none;visibility:hidden}
+#l:not([hidden]){animation:pop .9s cubic-bezier(.2,1.4,.4,1) both;transform-origin:top}
+@keyframes pop{from{opacity:0;transform:translateY(2rem) scale(.6) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){#l:not([hidden]){animation:none}}
+circle{transform-box:fill-box;transform-origin:center;animation:drop .6s cubic-bezier(.2,1.8,.4,1) both,glow .9s ease-in-out .6s infinite alternate}
+@keyframes drop{from{transform:translateY(-30px) scale(0)}}
+@keyframes glow{to{opacity:.45;transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){circle{animation:none}}
+#star[fill="#ffd166"]{transform-box:fill-box;transform-origin:center;animation:burst 1s ease-out,shine 1.4s ease-in-out 1s infinite alternate}
+@keyframes burst{from{transform:scale(.2) rotate(-360deg)}60%{transform:scale(1.8)}}
+@keyframes shine{to{transform:scale(1.25) rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){#star[fill]{animation:none}}
+#b{animation:beat 1.4s ease-in-out infinite alternate;transition:scale .15s}
+#b:active{scale:.92}
+@keyframes beat{from{box-shadow:0 0 6px var(--berry);transform:scale(1)}to{box-shadow:0 0 18px var(--berry),0 0 40px var(--gold);transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){#b{animation:none;box-shadow:0 0 18px var(--berry)}}
+#g{background:radial-gradient(circle,#fff 1px,transparent 2px) 0 0/47px 53px,radial-gradient(circle,#ffd166 1px,transparent 3px) 20px 30px/89px 97px,radial-gradient(circle at 50% 45%,#5b3a78,var(--sky) 65%);font-size:1.4rem;padding:1rem}
+#g svg{filter:drop-shadow(0 0 18px #ffd166);transform-origin:bottom;animation:wiggle 2s ease-in-out infinite}
+@keyframes wiggle{0%,60%,100%{transform:none}68%{transform:rotate(-8deg) scale(1.08)}76%{transform:rotate(8deg) scale(1.08)}84%{transform:rotate(-5deg)}92%{transform:rotate(3deg)}}
+#g::before,#g::after{content:"♥ ✦ ♥";color:var(--berry);font-size:2rem;letter-spacing:1.5rem;animation:float 2s ease-in-out infinite alternate}
+#g::after{content:"✦ ♥ ✦";color:var(--gold);animation-delay:-1s}
+@keyframes float{to{transform:translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){#g svg,#g::before,#g::after{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="s" aria-hidden="true"></canvas>
+<button id="g" onclick="this.className='open'">
+<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#ff6b7d" d="M15 45h70v50H15zM10 30h80v15H10z"/><path fill="#ffd166" d="M44 30h12v65H44zM50 30C20 30 22 4 38 10q9 5 12 20q3-15 12-20C78 4 80 30 50 30z"/></svg>
+<span>A present for my sweetheart. Tap to open.</span>
+</button>
+<main>
+<h1>Merry Christmas, my sweetie! 😋💗🎄</h1>
+<svg id="t" viewBox="0 0 200 240" role="img" aria-label="Christmas tree">
+<rect x="88" y="200" width="24" height="30" fill="#8a5a3b"/>
+<path fill="var(--pine)" d="M100 30 150 95H125L170 150H140L185 205H15L60 150H30L75 95H50Z"/>
+<g fill="none" stroke-linecap="round">
+<path stroke="#ffd166" stroke-width="3" stroke-dasharray="1 6" d="M68 82Q100 103 137 83M51 135Q100 165 154 134M34 186Q100 222 170 188"/>
+<path stroke="#f4f7ff" stroke-width="5" d="M52 95H73M127 95H148M32 150H58M142 150H168M18 204H48M152 204H182"/>
+</g>
+<g stroke="#14284b" stroke-width="1">
+<path fill="#e0455e" d="M28 214h40v24H28z"/><path fill="#ff6b7d" d="M25 207h46v9H25z"/>
+<path fill="#5a9bd8" d="M135 218h36v20h-36z"/><path fill="#8ecbff" d="M132 211h42v9h-42z"/>
+<path fill="#7d5bbe" d="M72 222h20v16H72z"/><path fill="#a98be8" d="M70 217h24v7H70z"/>
+</g>
+<path fill="#ffd166" d="M45 207h6v31h-6zM150 211h6v27h-6zM80 217h4v21h-4z"/>
+<path fill="none" stroke="#ffd166" stroke-width="3" stroke-linejoin="round" d="M48 207C30 205 34 193 48 207C62 193 66 205 48 207M153 211C137 209 141 198 153 211C165 198 169 209 153 211M82 217C71 216 73 208 82 217C91 208 93 216 82 217"/>
+<path id="star" fill="#5c6b8a" d="M100 8l7 16 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2z"/>
+</svg>
+<p id="m" aria-live="polite">Tap the tree to hang a light.</p>
+<button id="b">Hang a light</button>
+<div id="l" hidden>My dear Jea,<br>The tree is lit, and you're the brightest thing in my entire year. Thank you for every laugh, every love, every care, and every quiet moment. I hope in every Christmas you will be in every single one of them. I love you so much. Merry Christmas,
+- Reinne 🐱<br>With all my love</div>
+</main>
+<script>
+const notes=["You make ordinary days feel like holidays.","Your laugh is my favorite carol.","I’d pick you under any mistletoe.","Home is wherever you are.","Thank you for loving me.","All I want for Christmas is you beside me."];
+const spots=[[95,75],[118,120],[72,135],[135,180],[90,170],[55,190]];
+const colors=["#ffd166","#ff6b7d","#8ecbff"];
+let n=0;
+let ac;
+function chime(k){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime;o.frequency.value=[523,587,659,784,880,1047][k];g.gain.setValueAtTime(.15,a);g.gain.exponentialRampToValueAtTime(.001,a+.8);o.connect(g).connect(ac.destination);o.start();o.stop(a+.8)}catch(e){}}
+const hang=e=>{
+ if(n==notes.length){if(e.currentTarget==b){t.querySelectorAll("circle").forEach(c=>c.animate([{},{opacity:0,transform:"translateY(-30px) scale(0)"}],{duration:600,fill:"forwards"}).onfinish=()=>c.remove());n=0;l.animate([{},{opacity:0,transform:"scaleY(0)"}],600).onfinish=()=>l.hidden=true;scrollTo({top:0,behavior:"smooth"});star.animate([{},{transform:"scale(.2) rotate(-360deg)"}],600).onfinish=()=>{star.setAttribute("fill","#5c6b8a");star.style.filter=""};b.textContent="Hang a light";m.textContent="Tap the tree to hang a light."}return}
+ chime(n);
+ const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+ c.setAttribute("cx",spots[n][0]);c.setAttribute("cy",spots[n][1]);c.setAttribute("r",7);c.setAttribute("fill",colors[n%3]);
+ c.style.filter="drop-shadow(0 0 6px "+colors[n%3]+")";t.append(c);
+ m.textContent=notes[n++];
+ if(n==notes.length){star.setAttribute("fill","#ffd166");star.style.filter="drop-shadow(0 0 10px #ffd166)";b.textContent="Light it again";l.hidden=false;l.scrollIntoView({block:"nearest"})}
+};
+b.onclick=hang;t.onclick=hang;
+const x=s.getContext("2d"),f=Array.from({length:70},()=>[Math.random(),Math.random(),1+Math.random()*2]);
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function draw(){
+ s.width=innerWidth;s.height=innerHeight;x.fillStyle="rgba(244,247,255,.7)";
+ for(const p of f){p[1]=(p[1]+p[2]/2000)%1;x.beginPath();x.arc(p[0]*s.width,p[1]*s.height,p[2],0,7);x.fill()}
+ if(!still)requestAnimationFrame(draw)
+})();
+</script>
+</body>
+</html>
